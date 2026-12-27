@@ -13,12 +13,14 @@ const posts=fs.readdirSync('content').filter(f=>f.endsWith('.md')).map(f=>{const
  if(!cats[p.cat]||!p.title||!p.desc||!p.src.length)throw Error('머리말 오류 '+f);return p});
 const rank=s=>{const i=order.indexOf(s);return i<0?-1:i};posts.sort((a,b)=>b.date.localeCompare(a.date)||rank(a.slug)-rank(b.slug));
 const urls=[];
+// 광고 코드: 본문이 있는 화면(홈, 글, 개별 도구)에만 포함. 목록, 안내, 약관 페이지 제외
+const hasAds=u=>u==='/'||/^\/(post|tools)\/./.test(u);
 function write(u,o,body){const url=SITE+(u==='/'?'/':u),ld=o.ld?`<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g,'\\u003c')}</script>`:'';
  const cur=k=>u===k||u.startsWith(k+'/')||(o.nav===k)?' aria-current="page"':'';
  const h=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(o.title)}</title><meta name="description" content="${e(o.desc)}">${o.noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}
 <meta property="og:site_name" content="${NAME}"><meta property="og:type" content="${o.article?'article':'website'}"><meta property="og:title" content="${e(o.title)}"><meta property="og:description" content="${e(o.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/og/${o.og||'home'}.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="naver-site-verification" content="47fc240dfd932f83f0aa1e97cb095cde51de15f5"><meta name="google-adsense-account" content="${PUB}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${NAME}" href="/rss.xml"><link rel="stylesheet" href="/style.css">
-${o.noindex?'':`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUB}" crossorigin="anonymous"></script>`}${ld}</head><body><a class="skip" href="#main">본문으로 이동</a>
+${!hasAds(u)?'':`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUB}" crossorigin="anonymous"></script>`}${ld}</head><body><a class="skip" href="#main">본문으로 이동</a>
 <header class="top"><div class="w"><a class="logo" href="/"><img src="/nutube-logo.svg" alt="" width="36" height="36">너튜브</a><nav class="main" aria-label="주 메뉴"><a href="/tools"${cur('/tools')}>무료 도구</a>${Object.entries(cats).map(([k,c])=>`<a href="/category/${k}"${cur('/category/'+k)}>${c[0]}</a>`).join('')}</nav></div></header>
 <main id="main">${body}</main>
 <footer class="bot"><div class="w"><div><nav aria-label="하단 메뉴"><a href="/about">사이트 소개</a><a href="/policy">편집 원칙</a><a href="/contact">문의</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a></nav><p>운영 제니스앤코</p></div></div></footer>${o.js?`<script>${o.js}</script>`:''}</body></html>`;
