@@ -1,20 +1,6 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 너튜브 nutube.kr
 
-# Run and deploy your AI Studio app
+유튜브 채널 운영 기준과 무료 도구를 제공하는 정적 사이트. 운영 규칙은 AGENTS.md 참고.
 
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/e4485e44-7dcb-47b4-b3b1-6ca8c4ab18a4
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+    npm install
+    npm run build
